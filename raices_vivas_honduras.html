@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raíces Vivas Honduras - Experiencias Culturales</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome para los íconos de Redes Sociales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Transiciones suaves para tarjetas y botones */
+    .hover-scale {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hover-scale:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px -5px rgba(0, 188, 228, 0.2);
+    }
+    .game-button-correct {
+      background-color: #006241 !important; /* Verde */
+      color: white !important;
+      border-color: #006241 !important;
+      transform: scale(1.02);
+      box-shadow: 0 0 15px rgba(0, 98, 65, 0.4);
+    }
+    .game-button-incorrect {
+      background-color: #E31C25 !important; /* Rojo */
+      color: white !important;
+      border-color: #E31C25 !important;
+      opacity: 0.8;
+    }
+    /* Estilos personalizados para la barra de desplazamiento */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF4E5; 
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00BCE4; 
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #006241; 
+    }
+
+    /* Botón CTA Formulario */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(230,126,51,0.4), 0 10px 40px rgba(230,126,51,0.25); }
+      50%       { box-shadow: 0 0 40px rgba(230,126,51,0.7), 0 15px 50px rgba(230,126,51,0.4); }
+    }
+    .cta-btn {
+      animation: pulse-glow 2.8s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background-color 0.3s;
+    }
+    .cta-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FFF4E5',   /* Fondo principal */
+              blue: '#00BCE4',    /* Encabezados y clave */
+              green: '#006241',   /* Encabezados y clave */
+              orange: '#E67E33',  /* Llamados a la acción/detalles */
+              red: '#E31C25',     /* Alertas interactivos */
+              yellow: '#FFCC00',  /* Detalles/Puntajes */
+              dark: '#1e293b'     /* Texto oscuro para buena lectura */
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brand-cream text-brand-dark font-sans antialiased selection:bg-brand-blue selection:text-white overflow-x-hidden">
+
+  <!-- ========================
+       BARRA FLOTANTE DE REDES SOCIALES 
+       ======================== -->
+  <div class="fixed right-4 top-1/2 -translate-y-1/2 flex flex-col gap-4 z-50 p-3 bg-white/70 backdrop-blur-md shadow-lg border border-brand-blue/20 rounded-2xl">
+    <a href="https://www.instagram.com/raicesvivashn?igsh=MXVlajk4ejQ5eWV6bA==" target="_blank" class="text-brand-green hover:text-brand-orange transform hover:scale-125 transition-all duration-300 flex items-center justify-center w-10 h-10 rounded-full hover:bg-brand-orange/10" title="Instagram">
+      <i class="fa-brands fa-instagram text-2xl"></i>
+    </a>
+  </div>
+
+  <!-- Navegación -->
+  <nav class="fixed w-full z-40 bg-white/80 backdrop-blur-lg border-b border-brand-blue/20 shadow-sm">
+    <div class="container mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <a href="#inicio" class="flex items-center group cursor-pointer">
+          <svg class="h-8 w-8 text-brand-blue group-hover:text-brand-green transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"></path>
+            <path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5z"></path>
+          </svg>
+          <span class="ml-3 text-xl font-bold tracking-wide text-brand-green">Raíces Vivas</span>
+        </a>
+        <div class="hidden md:flex space-x-8 text-sm font-semibold text-brand-green">
+          <a href="#inicio" class="hover:text-brand-blue transition-colors">Inicio</a>
+          <a href="#sobre-nosotros" class="hover:text-brand-blue transition-colors">Nosotros</a>
+          <a href="#experiencias" class="hover:text-brand-blue transition-colors">Experiencias</a>
+          <a href="#minijuego" class="hover:text-brand-blue transition-colors">Test Cultural</a>
+          <a href="#contacto" class="hover:text-brand-blue transition-colors">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sección: Inicio (Hero) -->
+  <section id="inicio" class="relative pt-32 pb-24 overflow-hidden min-h-[90vh] flex items-center bg-brand-green">
+    <!-- Gradientes de fondo para dar textura al verde -->
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-green via-[#004d33] to-black z-0"></div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-brand-blue blur-[120px] opacity-30 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-brand-yellow blur-[120px] opacity-20 pointer-events-none"></div>
+    
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="flex flex-col lg:flex-row items-center">
+        <!-- Textos -->
+        <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12 text-center lg:text-left mt-10 md:mt-0">
+          <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.15] text-white">
+            Vive la cultura hondureña de una forma <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow to-brand-orange">única</span>
+          </h1>
+          <p class="text-brand-cream text-lg md:text-xl mb-10 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+            Nuestra plataforma diseña y ofrece experiencias culturales interactivas para conectar a las personas con la riqueza de nuestras tradiciones, arte y comunidad.
+          </p>
+          <div class="flex justify-center lg:justify-start">
+            <a href="#experiencias" class="bg-brand-orange text-white font-bold rounded-xl px-8 py-4 hover:bg-brand-red transition-all shadow-lg shadow-brand-orange/30 transform hover:-translate-y-1">
+              Descubre nuestras experiencias
+            </a>
+          </div>
+        </div>
+        
+        <!-- Globo 3D Interactivo -->
+        <div class="lg:w-1/2 relative flex justify-center w-full">
+          <div class="relative h-[300px] w-[300px] sm:h-[500px] sm:w-[500px]">
+            <canvas id="cobe" style="width: 1000px; height: 1000px" class="relative z-10 w-full h-full max-w-full drop-shadow-[0_20px_50px_rgba(0,188,228,0.3)]"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Sobre Nosotros -->
+  <section id="sobre-nosotros" class="py-24 bg-brand-cream relative">
+    <div class="container mx-auto px-6 text-center max-w-4xl">
+      <h2 class="text-sm font-bold tracking-widest text-brand-blue uppercase mb-2">Sobre Nosotros</h2>
+      <h3 class="text-3xl md:text-5xl font-bold mb-8 text-brand-green">Llevamos la cultura a ti</h3>
+      <p class="text-xl text-brand-dark/80 leading-relaxed font-light">
+        <strong class="font-bold text-brand-green">Raíces Vivas Honduras</strong> es una plataforma innovadora de experiencias culturales que combina el entretenimiento y el aprendizaje. Transformamos la forma en que interactúas con nuestras raíces llevando la esencia de la cultura hondureña a diferentes espacios a través de actividades presenciales y completamente participativas.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sección: Imagen Representativa -->
+  <section class="relative w-full h-[60vh] min-h-[400px] flex items-end pb-12 justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-brand-green/30 z-10"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-green via-brand-green/20 to-transparent z-10"></div>
+    <img src="https://www.honduras.com/wp-content/uploads/2021/05/folk-2.jpg" alt="Evento Cultural Hondureño" class="absolute inset-0 w-full h-full object-cover z-0" loading="lazy">
+    <div class="relative z-20 text-center px-6 max-w-4xl">
+      <p class="text-2xl md:text-4xl font-bold text-white drop-shadow-[0_4px_8px_rgba(0,98,65,0.8)] italic">
+        "Experiencias culturales en vivo que conectan tradición y comunidad"
+      </p>
+      <div class="w-24 h-1 bg-gradient-to-r from-brand-yellow to-brand-orange mx-auto mt-8 rounded-full"></div>
+    </div>
+  </section>
+
+  <!-- Sección: Experiencias -->
+  <section id="experiencias" class="py-24 bg-white relative border-y border-brand-blue/10">
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="text-center mb-16">
+        <h2 class="text-sm font-bold tracking-widest text-brand-orange uppercase mb-2">Qué Hacemos</h2>
+        <h3 class="text-3xl md:text-5xl font-bold mb-6 text-brand-blue">Nuestras Experiencias</h3>
+        <p class="text-brand-dark/70 text-lg max-w-2xl mx-auto font-light">
+          Propuestas interactivas diseñadas para acercar nuestras tradiciones a públicos de todas las edades.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+        <div class="bg-brand-cream border border-brand-green/10 p-8 rounded-2xl hover-scale cursor-default text-center">
+          <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-6 mx-auto text-3xl shadow-sm">🌶️</div>
+          <h4 class="text-xl font-bold mb-3 text-brand-green">Gastronomía Típica</h4>
+          <p class="text-brand-dark/70 text-sm leading-relaxed">
+            Aprende y saborea. Participa en degustaciones y talleres dinámicos donde prepararás los platillos más emblemáticos de la cocina de Honduras.
+          </p>
+        </div>
+
+        <div class="bg-brand-cream border border-brand-blue/10 p-8 rounded-2xl hover-scale cursor-default text-center">
+          <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-6 mx-auto text-3xl shadow-sm">🥁</div>
+          <h4 class="text-xl font-bold mb-3 text-brand-blue">Música y Danza</h4>
+          <p class="text-brand-dark/70 text-sm leading-relaxed">
+            Siente el ritmo de nuestra tierra. Disfruta de presentaciones en vivo y aprende los apasionantes pasos de nuestras danzas folclóricas locales.
+          </p>
+        </div>
+
+        <div class="bg-brand-cream border border-brand-orange/10 p-8 rounded-2xl hover-scale cursor-default text-center">
+          <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-6 mx-auto text-3xl shadow-sm">🎯</div>
+          <h4 class="text-xl font-bold mb-3 text-brand-orange">Juegos Culturales</h4>
+          <p class="text-brand-dark/70 text-sm leading-relaxed">
+            Diviértete de una manera auténtica con juegos interactivos tradicionales, ideados especialmente para integrar a diferentes generaciones.
+          </p>
+        </div>
+
+        <div class="bg-brand-cream border border-brand-red/10 p-8 rounded-2xl hover-scale cursor-default text-center">
+          <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-6 mx-auto text-3xl shadow-sm">🏺</div>
+          <h4 class="text-xl font-bold mb-3 text-brand-red">Talleres Educativos</h4>
+          <p class="text-brand-dark/70 text-sm leading-relaxed">
+            Conecta con nuestras raíces participando en actividades prácticas enfocadas en la historia, elaboración de artesanías y costumbres de nuestro país.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       SECCIÓN: MINIJUEGO CULTURAL
+       ======================== -->
+  <section id="minijuego" class="py-24 bg-brand-cream relative">
+    <div class="container mx-auto px-6 max-w-4xl">
+      <div class="text-center mb-12">
+        <h2 class="text-sm font-bold tracking-widest text-brand-orange uppercase mb-2">Ponte a Prueba</h2>
+        <h3 class="text-3xl md:text-5xl font-bold mb-4 text-brand-green">Test Cultural 🇭🇳</h3>
+        <p class="text-brand-dark/80 text-lg">Demuestra cuánto sabes sobre nuestra historia, geografía y tradiciones.</p>
+      </div>
+      
+      <!-- Contenedor del Juego -->
+      <div id="quiz-wrapper" class="bg-white rounded-[2rem] shadow-xl p-8 md:p-12 border border-brand-blue/20 relative overflow-hidden">
+        
+        <!-- Pantalla de Inicio -->
+        <div id="quiz-start" class="text-center">
+          <div class="text-7xl mb-6">🧠</div>
+          <h4 class="text-3xl font-bold text-brand-blue mb-4">¿Estás listo?</h4>
+          <p class="text-brand-dark/70 mb-8 max-w-md mx-auto">Tienes <strong>15 segundos</strong> por pregunta. Cada respuesta correcta te otorga <strong>10 puntos</strong>. ¡Descubre si eres un experto en cultura hondureña!</p>
+          <button id="btn-start-quiz" class="bg-brand-orange hover:bg-brand-red text-white font-bold text-lg py-4 px-12 rounded-full transition-all shadow-[0_10px_20px_rgba(230,126,51,0.3)] hover:-translate-y-1">
+            Comenzar Test
+          </button>
+        </div>
+
+        <!-- Pantalla de Pregunta -->
+        <div id="quiz-question-screen" class="hidden">
+          <div class="flex justify-between items-center mb-8 pb-4 border-b border-brand-cream">
+            <div class="font-bold text-brand-blue text-lg">Pregunta <span id="q-current">1</span>/<span id="q-total">8</span></div>
+            <div id="timer-container" class="font-bold text-brand-dark bg-brand-yellow px-5 py-2 rounded-full flex items-center gap-2 shadow-sm transition-colors duration-300">
+              <i class="fa-regular fa-clock"></i> <span id="q-timer">15</span>s
+            </div>
+            <div class="font-bold text-brand-green text-lg">Puntos: <span id="q-score">0</span></div>
+          </div>
+          <h4 id="q-text" class="text-2xl md:text-3xl font-bold text-brand-dark mb-8 text-center leading-relaxed"></h4>
+          <div id="q-options" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Las opciones se inyectan mediante JavaScript -->
+          </div>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div id="quiz-result-screen" class="hidden text-center">
+          <div class="text-7xl mb-6">🏆</div>
+          <h4 class="text-3xl font-bold text-brand-green mb-4">¡Test Terminado!</h4>
+          <div class="text-7xl font-black text-brand-yellow mb-2 drop-shadow-md" id="r-score">0</div>
+          <p class="text-brand-dark/80 mb-8 font-medium text-lg">Puntos obtenidos en <span id="r-time">0</span> segundos.</p>
+          <button id="btn-restart-quiz" class="bg-brand-green hover:bg-brand-blue text-white font-bold text-lg py-4 px-12 rounded-full transition-all shadow-[0_10px_20px_rgba(0,98,65,0.3)] hover:-translate-y-1">
+            Volver a Jugar
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Contacto -->
+  <section id="contacto" class="py-24 bg-brand-green relative border-t border-brand-blue/20">
+    <!-- Decoración de fondo verde oscuro -->
+    <div class="absolute top-0 right-0 w-full h-full bg-gradient-to-b from-[#004d33] to-brand-green z-0"></div>
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="max-w-4xl mx-auto bg-white rounded-[2rem] p-8 md:p-14 shadow-2xl relative overflow-hidden">
+        <h2 class="text-3xl md:text-4xl font-bold text-brand-blue mb-4 text-center relative z-10">¿Listo para vivir la experiencia?</h2>
+        <p class="text-brand-dark/70 text-center mb-12 relative z-10 text-lg">Lleva la cultura hondureña a tu espacio comercial, escuela o evento privado. ¡Cuéntanos tu idea!</p>
+
+        <!-- Botón CTA hacia Google Forms -->
+        <div class="flex flex-col items-center gap-6 relative z-10 mb-14">
+          <!-- Decoración sutil sobre el botón -->
+          <div class="flex items-center gap-3 text-brand-dark/50 text-sm font-semibold tracking-widest uppercase">
+            <div class="h-px w-12 bg-brand-orange/40"></div>
+            <span>Un solo clic para comenzar</span>
+            <div class="h-px w-12 bg-brand-orange/40"></div>
+          </div>
+
+          <a
+            href="https://forms.gle/cjoLBdPoMfwT2CJZ9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-btn inline-flex items-center gap-4 bg-gradient-to-r from-brand-orange to-brand-red text-white font-extrabold text-xl md:text-2xl rounded-2xl px-10 py-6 shadow-2xl"
+          >
+            <span class="text-3xl">🌿</span>
+            <span>Crea tu Experiencia Cultural</span>
+            <svg class="w-6 h-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+            </svg>
+          </a>
+
+          <p class="text-brand-dark/50 text-sm">Te responderemos a la brevedad 🙌</p>
+        </div>
+
+        <!-- Información contacto -->
+        <div class="pt-8 border-t border-brand-cream text-center relative z-10">
+          <div class="flex flex-col md:flex-row justify-center gap-4 md:gap-10 text-brand-dark/80 font-medium">
+            <a href="mailto:raicesvivashonduras@outlook.com" class="flex items-center justify-center gap-2 hover:text-brand-blue transition-colors">
+              <i class="fa-solid fa-envelope text-brand-blue"></i>
+              raicesvivashonduras@outlook.com
+            </a>
+            <span class="flex items-center justify-center gap-2">
+              <i class="fa-solid fa-phone text-brand-green"></i>
+              +504 9500-0400
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#003825] py-8 text-center border-t border-brand-green/50">
+    <p class="text-brand-cream/60 text-sm tracking-wider uppercase font-semibold">© 2026 Raíces Vivas Honduras. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Lógica 3D del Globo Interactivo -->
+  <script type="module">
+    import createGlobe from 'https://cdn.skypack.dev/cobe'
+
+    let phi = 0
+    let canvas = document.getElementById("cobe")
+
+    const globe = createGlobe(canvas, {
+      devicePixelRatio: 2,
+      width: 1000,
+      height: 1000,
+      phi: 0,
+      theta: 0,
+      dark: 0, 
+      diffuse: 1.2,
+      scale: 1,
+      mapSamples: 16000,
+      mapBrightness: 6,
+      baseColor: [1, 1, 1],       
+      markerColor: [0.9, 0.1, 0.1], 
+      glowColor: [1, 1, 1],       
+      offset: [0, 0],
+      markers: [
+        { location: [15.199, -86.2419], size: 0.12 }, // Honduras
+      ],
+      onRender: (state) => {
+        state.phi = phi
+        phi += 0.003
+      },
+    })
+  </script>
+
+  <!-- Lógica del Minijuego -->
+  <script>
+    const questions = [
+      { q: "¿Cuál es la capital de Honduras?", options: ["San Pedro Sula", "Tegucigalpa", "La Ceiba", "Choluteca"], answer: 1 },
+      { q: "¿Cuál es la moneda oficial de Honduras?", options: ["Peso", "Quetzal", "Lempira", "Dólar"], answer: 2 },
+      { q: "¿Qué civilización construyó las ruinas de Copán?", options: ["Azteca", "Inca", "Maya", "Olmeca"], answer: 2 },
+      { q: "¿Cuál es el plato típico más representativo de Honduras?", options: ["Pupusas", "Baleadas", "Tacos", "Arepas"], answer: 1 },
+      { q: "¿En qué año se independizó Honduras de España?", options: ["1804", "1810", "1821", "1838"], answer: 2 },
+      { q: "¿Cuál es el segundo río más importante de Honduras?", options: ["Río Ulúa", "Río Choluteca", "Río Patuca", "Río Coco"], answer: 2 },
+      { q: "¿Qué mar baña la costa norte de Honduras?", options: ["Océano Pacífico", "Mar Caribe", "Océano Atlántico Norte", "Mar Mediterráneo"], answer: 1 },
+      { q: "¿Cuál es una ciudad conocida por su industria bananera?", options: ["Gracias", "Comayagua", "La Ceiba", "Santa Rosa de Copán"], answer: 2 }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let defaultTime = 15;
+    let timeRemaining = defaultTime;
+    let timerInterval = null;
+    let totalTimeTaken = 0;
+    let totalTimeInterval = null;
+    let isAnswered = false;
+
+    const screens = {
+      start: document.getElementById('quiz-start'),
+      question: document.getElementById('quiz-question-screen'),
+      result: document.getElementById('quiz-result-screen')
+    };
+
+    const dom = {
+      qCurrent: document.getElementById('q-current'),
+      qTotal: document.getElementById('q-total'),
+      qTimer: document.getElementById('q-timer'),
+      timerContainer: document.getElementById('timer-container'),
+      qScore: document.getElementById('q-score'),
+      qText: document.getElementById('q-text'),
+      qOptions: document.getElementById('q-options'),
+      rScore: document.getElementById('r-score'),
+      rTime: document.getElementById('r-time')
+    };
+
+    document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
+    document.getElementById('btn-restart-quiz').addEventListener('click', startQuiz);
+
+    function switchScreen(screenKey) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[screenKey].classList.remove('hidden');
+    }
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      totalTimeTaken = 0;
+      dom.qTotal.innerText = questions.length;
+      dom.qScore.innerText = score;
+      
+      if (totalTimeInterval) clearInterval(totalTimeInterval);
+      totalTimeInterval = setInterval(() => totalTimeTaken++, 1000);
+      
+      switchScreen('question');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      isAnswered = false;
+      timeRemaining = defaultTime;
+      dom.qTimer.innerText = timeRemaining;
+      dom.qCurrent.innerText = currentQuestionIndex + 1;
+      
+      dom.timerContainer.classList.remove('bg-brand-red', 'text-white', 'animate-pulse');
+      dom.timerContainer.classList.add('bg-brand-yellow', 'text-brand-dark');
+      
+      const qInfo = questions[currentQuestionIndex];
+      dom.qText.innerText = qInfo.q;
+      dom.qOptions.innerHTML = '';
+      
+      qInfo.options.forEach((opt, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-4 rounded-xl border-2 border-brand-blue/20 bg-brand-cream hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-all duration-300 font-semibold text-brand-dark text-lg cursor-pointer';
+        btn.innerText = opt;
+        btn.onclick = () => selectAnswer(index, btn, qInfo.answer);
+        dom.qOptions.appendChild(btn);
+      });
+      
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function updateTimer() {
+      timeRemaining--;
+      dom.qTimer.innerText = timeRemaining;
+      
+      if(timeRemaining === 5) {
+         dom.timerContainer.classList.remove('bg-brand-yellow', 'text-brand-dark');
+         dom.timerContainer.classList.add('bg-brand-red', 'text-white', 'animate-pulse');
+      }
+      
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        handleTimeOut();
+      }
+    }
+
+    function handleTimeOut() {
+      if (isAnswered) return;
+      isAnswered = true;
+      
+      const buttons = dom.qOptions.querySelectorAll('button');
+      const correctIndex = questions[currentQuestionIndex].answer;
+      
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-brand-blue', 'hover:border-brand-blue', 'hover:text-white', 'cursor-pointer');
+        
+        if (index === correctIndex) {
+          btn.classList.add('game-button-correct');
+          btn.innerHTML += ' <i class="fa-solid fa-check float-right mt-1"></i>';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+      
+      setTimeout(nextQuestion, 2000);
+    }
+
+    function selectAnswer(selectedIndex, btn, correctIndex) {
+      if (isAnswered) return;
+      isAnswered = true;
+      clearInterval(timerInterval);
+      
+      const buttons = dom.qOptions.querySelectorAll('button');
+      
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        b.classList.remove('hover:bg-brand-blue', 'hover:border-brand-blue', 'hover:text-white', 'cursor-pointer');
+        
+        if (idx === correctIndex) {
+          b.classList.add('game-button-correct');
+          b.innerHTML += ' <i class="fa-solid fa-check float-right mt-1"></i>';
+        } else if (idx === selectedIndex && selectedIndex !== correctIndex) {
+          b.classList.add('game-button-incorrect');
+          b.innerHTML += ' <i class="fa-solid fa-xmark float-right mt-1"></i>';
+        } else {
+          b.classList.add('opacity-50');
+        }
+      });
+      
+      if (selectedIndex === correctIndex) {
+        score += 10;
+        dom.qScore.innerText = score;
+      }
+      
+      setTimeout(nextQuestion, 1500);
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        loadQuestion();
+      } else {
+        endQuiz();
+      }
+    }
+
+    function endQuiz() {
+      clearInterval(totalTimeInterval);
+      dom.rScore.innerText = score;
+      dom.rTime.innerText = totalTimeTaken;
+      switchScreen('result');
+    }
+  </script>
+</body>
+</html>
